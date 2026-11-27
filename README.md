@@ -277,3 +277,4 @@ You do **not** need to pre-create Ethereal credentials in `.env`:
 4. **IPv4-First DNS & Per-Send SMTP Connections:** Nodemailer is configured with `family: 4` (and `dns.setDefaultResultOrder('ipv4first')` at startup) without aggressive SMTP connection pooling because Ethereal's free test servers drop parallel pooled TLS handshakes under high concurrency.
 5. **Bull Board Access:** `/admin/queues` is exposed directly for effortless recruiter evaluation during review; in a multi-tenant production environment, this route should be gated behind admin RBAC middleware.
 6. **Non-Blocking Elasticsearch Sync:** Search indexing runs asynchronously after PostgreSQL writes so search cluster latency or downtime never blocks email scheduling or SMTP dispatch.
+7. Render's Free Web Service blocks outbound ports 25/465/587, so port-2525 SMTP is supported alongside Ethereal.
